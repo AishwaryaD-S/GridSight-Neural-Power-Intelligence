@@ -15,8 +15,8 @@ A futuristic, locally runnable energy analytics platform built with Flask, panda
 The included dataset is generated demonstration data, not measured utility data. For real analysis, upload your own meter readings or the UCI Individual Household Electric Power Consumption dataset. The UCI data is historical (2006–2010), not live grid telemetry. Forecasts are historical continuations, not real-time system forecasts.
 
 ## Windows setup
-1. Extract the ZIP.
-2. Open the extracted folder in VS Code.
+1. Download file.
+2. Open the folder in VS Code.
 3. In PowerShell:
 
 ```powershell
