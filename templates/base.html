@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}GridSight{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<aside class="sidebar">
+ <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">G<span>Σ</span></span><span><b>GRID</b>SIGHT<small>NEURAL POWER INTELLIGENCE</small></span></a>
+ <div class="side-label">CONTROL LAYER</div>
+ <nav>
+ {% for endpoint,label,icon in [('index','Command Core','◈'),('forecast_page','Forecast Engine','⌁'),('anomalies_page','Anomaly Radar','◎'),('workbench','Data Ingestion','▤'),('models_page','Model Laboratory','⌘'),('insights_page','Intelligence Feed','✧'),('reports_page','Report Vault','▧')] %}
+ <a class="nav-link {% if active_page == {'index':'overview','forecast_page':'forecast','anomalies_page':'anomalies','workbench':'workbench','models_page':'models','insights_page':'insights','reports_page':'reports'}[endpoint] %}active{% endif %}" href="{{ url_for(endpoint) }}"><i>{{ icon }}</i>{{ label }}{% if active_page == {'index':'overview','forecast_page':'forecast','anomalies_page':'anomalies','workbench':'workbench','models_page':'models','insights_page':'insights','reports_page':'reports'}[endpoint] %}<em></em>{% endif %}</a>
+ {% endfor %}
+ </nav>
+ <div class="sidebar-bottom"><div class="pulse"></div><span>CORE SYSTEM OPERATIONAL</span><small>LOCAL ANALYTICS NODE · V1.0</small></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><span class="top-kicker">ENERGY INTELLIGENCE NETWORK</span><span class="top-title"> / {% block crumb %}COMMAND CORE{% endblock %}</span></div><div class="top-right"><span class="live-dot"></span> ENGINE READY <span class="top-time">LOCAL NODE</span></div></header>
+ {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flashes">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+ <section class="page-wrap">{% block content %}{% endblock %}</section>
+ <footer>GRIDSIGHT NEURAL POWER INTELLIGENCE <span>•</span> ANALYTICS FROM THE ACTIVE DATASET</footer>
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

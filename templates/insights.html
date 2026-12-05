@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Intelligence Feed | GridSight{% endblock %}{% block crumb %}INTELLIGENCE FEED{% endblock %}
+{% block content %}<div class="eyebrow">06 / AUTOMATED INTERPRETATION</div><h1>Intelligence <span>Feed</span></h1><p class="subhead">Evidence-led observations generated from the currently active energy series.</p>
+<div class="insight-grid">{% for item in items %}<article class="panel insight"><div class="insight-index">SIGNAL / 0{{ loop.index }}</div><div class="insight-kind">{{ item.kind }}</div><h2>{{ item.title }}</h2><p>{{ item.body }}</p><div class="insight-foot">GENERATED FROM ACTIVE DATASET <span>◆</span></div></article>{% endfor %}</div>
+<div class="disclaimer">Automatically generated observations are descriptive. Validate operational decisions against meter context, occupancy, weather and equipment records.</div>{% endblock %}

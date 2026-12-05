@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Command Core | GridSight{% endblock %}{% block crumb %}COMMAND CORE{% endblock %}
+{% block content %}
+<div class="hero-row"><div><div class="eyebrow">01 / SYSTEM OVERVIEW</div><h1>Energy <span>Command Core</span></h1><p class="subhead">A machine intelligence layer for understanding, forecasting and investigating energy behaviour.</p></div><div class="system-orb"><div class="orb-ring"></div><div class="orb-core">G<span>Σ</span></div><small>NEURAL<br>CORE</small></div></div>
+<div class="status-strip"><span><i class="live-dot"></i> ACTIVE DATASET</span><b>{{ dataset_meta.source }}</b><span>RECORDS <b>{{ "{:,}".format(stats.records) }}</b></span><span>RANGE <b>{{ stats.start[:10] }} → {{ stats.end[:10] }}</b></span></div>
+<div class="metric-grid">
+ <div class="metric"><label>MEAN CONSUMPTION</label><strong>{{ stats.mean }}<small>kWh</small></strong><span>Historical hourly baseline</span><div class="metric-icon">⌁</div></div>
+ <div class="metric"><label>PEAK OBSERVATION</label><strong>{{ stats.peak }}<small>kWh</small></strong><span>Maximum hourly reading</span><div class="metric-icon">ϟ</div></div>
+ <div class="metric"><label>ENERGY VOLUME</label><strong>{{ stats.total }}<small>kWh</small></strong><span>Across active time series</span><div class="metric-icon">◈</div></div>
+ <div class="metric"><label>ANOMALY SIGNALS</label><strong>{{ anomalies.count }}<small>events</small></strong><span>{{ anomalies.rate }}% of eligible records</span><div class="metric-icon">◎</div></div>
+</div>
+<div class="section-head"><div><div class="eyebrow">02 / TELEMETRY VISUALISATION</div><h2>Consumption signature</h2></div><span class="micro-tag">ACTIVE DATA · HOURLY RESOLUTION</span></div>
+<div class="panel chart-panel"><div class="panel-top"><span>ENERGY SERIES <b>●</b></span><span>RECENT 240 HOURS</span></div><div id="history-chart" class="chart"></div></div>
+<div class="two-col">
+ <div class="panel"><div class="panel-top"><span>FORECAST ENGINE</span><a href="{{ url_for('forecast_page') }}">OPEN MODULE ↗</a></div><h3>Next 24-hour projection</h3><div class="big-number">{{ "%.2f"|format(forecast.points|sum(attribute='predicted_kwh')) }} <small>kWh projected</small></div><p class="muted">Recursive estimate based on the active time series.</p><div id="mini-forecast" class="mini-chart"></div></div>
+ <div class="panel radar-panel"><div class="panel-top"><span>ANOMALY RADAR</span><a href="{{ url_for('anomalies_page') }}">INVESTIGATE ↗</a></div><div class="radar"><div class="radar-sweep"></div><div class="radar-center">◎</div><span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span></div><div class="radar-caption"><b>{{ anomalies.count }}</b> unusual patterns flagged <span>· statistical screening only</span></div></div>
+</div>
+<div class="disclaimer">DATA PROVENANCE: {% if dataset_meta.source == 'Uploaded dataset' %}User-uploaded measurements{% else %}Bundled generated demonstration data{% endif %}. This interface does not receive live utility telemetry.</div>
+{% endblock %}
+{% block scripts %}<script>
+const hist={{ history|tojson }};
+Plotly.newPlot("history-chart",[{x:hist.map(p=>p.timestamp),y:hist.map(p=>p.energy_kwh),type:"scatter",mode:"lines",line:{color:"#5ce8f2",width:1.7},fill:"tozeroy",fillcolor:"rgba(92,232,242,.06)"}],{...darkPlot,margin:{t:5,b:35,l:45,r:8},yaxis:{...darkPlot.yaxis,title:"kWh"}});
+const points = {{ forecast.points|tojson }};
+Plotly.newPlot("mini-forecast",[{x:points.map(p=>p.timestamp),y:points.map(p=>p.predicted_kwh),type:"scatter",mode:"lines",line:{color:"#5ce8f2",width:2},fill:"tozeroy",fillcolor:"rgba(92,232,242,.08)"}],{...darkPlot,margin:{t:5,b:20,l:35,r:5},showlegend:false});
+</script>{% endblock %}
